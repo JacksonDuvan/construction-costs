@@ -8,6 +8,7 @@ import {
   type Person,
 } from "@/lib/expenses";
 import { formatPesos } from "@/lib/format";
+import { ContractBalances } from "./contract-balances";
 import { HardHatIcon } from "./hard-hat-icon";
 
 type Props = {
@@ -67,6 +68,8 @@ export function ExpenseSummary({ expenses, selectedPerson, onSelectPerson }: Pro
           );
         })}
       </div>
+
+      <ContractBalances expenses={expenses} />
     </header>
   );
 }
