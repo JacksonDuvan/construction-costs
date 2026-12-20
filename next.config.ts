@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Embedded Postgres, only used in development (see lib/db.ts).
+  serverExternalPackages: ["@electric-sql/pglite"],
 };
 
 export default nextConfig;
