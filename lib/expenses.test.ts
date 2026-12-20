@@ -2,29 +2,30 @@ import { describe, expect, it } from "vitest";
 import { sumAmounts, type Category, type Person } from "./expenses";
 import { formatPesos, formatShortDate } from "./format";
 import { seedExpenses } from "./seed-data";
-import { parseExpense } from "./validation";
+import { getMissingFields, parseExpense, type ExpenseDraft } from "./validation";
 
-const validFields = {
+const validDraft: ExpenseDraft = {
   person: "jhon",
   category: "builder",
   amount: "1.250.000",
-  description: "",
+  description: " Primer pago ",
   date: "2026-12-20",
 };
 
-function parse(overrides: Partial<typeof validFields> = {}) {
-  const formData = new FormData();
-  for (const [name, value] of Object.entries({ ...validFields, ...overrides })) {
-    formData.set(name, value);
-  }
-  return parseExpense(formData);
-}
+const parse = (overrides: Partial<ExpenseDraft> = {}) =>
+  parseExpense({ ...validDraft, ...overrides });
 
 describe("parseExpense", () => {
-  it("parses formatted amounts and fills in a default description", () => {
+  it("parses formatted amounts and trims the description", () => {
     expect(parse()).toEqual({
       ok: true,
-      data: { ...validFields, amount: 1_250_000, description: "Pago maestro" },
+      data: { ...validDraft, amount: 1_250_000, description: "Primer pago" },
+    });
+  });
+
+  it("falls back to a default description when it is blank", () => {
+    expect(parse({ description: "  " })).toMatchObject({
+      data: { description: "Pago maestro" },
     });
   });
 
@@ -37,6 +38,18 @@ describe("parseExpense", () => {
     { date: "" },
   ])("rejects %o", (overrides) => {
     expect(parse(overrides).ok).toBe(false);
+  });
+});
+
+describe("getMissingFields", () => {
+  it("is empty when every field is filled in", () => {
+    expect(getMissingFields(validDraft)).toEqual([]);
+  });
+
+  it("lists the empty fields in form order", () => {
+    expect(
+      getMissingFields({ ...validDraft, person: "", amount: "0", description: " " }),
+    ).toEqual(["quién pagó", "valor"]);
   });
 });
 

@@ -207,10 +207,28 @@ legend, .field > span:first-child { display: block; padding: 0; margin-bottom: 0
 .money input { height: 60px; padding-left: 2rem; font: 700 2rem/1 var(--figures); font-variant-numeric: tabular-nums; }
 .field-row { display: grid; grid-template-columns: minmax(0, 1fr) 9.75rem; gap: 0.625rem; }
 
+.form-hint { color: var(--ink-muted); font-size: 0.9375rem; }
 .form-error { color: var(--danger); font-weight: 500; }
 .form-actions { display: flex; flex-wrap: wrap; gap: 0.625rem; }
-.form-actions p { flex-basis: 100%; font-weight: 500; }
 .form-actions .button-primary, .form-actions .button-danger { flex: 1; }
+
+/* Delete confirmation, shown on top of the form */
+.confirm {
+  width: min(24rem, calc(100% - 2rem)); margin: auto; padding: 1.25rem;
+  border: 0; border-radius: 12px;
+  background: var(--surface); color: inherit;
+}
+.confirm::backdrop { background: rgb(15 18 17 / 0.7); }
+.confirm h2 { font-size: 1.25rem; font-weight: 600; }
+.confirm-expense {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 0.75rem;
+  margin: 0.875rem 0; padding: 0.75rem;
+  background: var(--cement); border-radius: 6px;
+  font-weight: 500; overflow-wrap: anywhere;
+}
+.confirm-expense strong { font: 700 1.5rem/1 var(--figures); font-variant-numeric: tabular-nums; }
+.confirm-expense .expense-meta { font-weight: 400; }
+.confirm .form-error, .confirm .form-actions { margin-top: 1rem; }
 
 .notice { max-width: 34rem; margin: 0 auto; padding: 4rem 1.25rem; display: grid; gap: 1rem; justify-items: start; }
 .notice h1 { font: 700 2rem/1.1 var(--figures); }

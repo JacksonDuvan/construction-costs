@@ -2,15 +2,22 @@
 
 import { revalidatePath } from "next/cache";
 import { createExpense, deleteExpense, updateExpense } from "@/lib/db";
-import { parseExpense } from "@/lib/validation";
+import { parseExpense, type ExpenseDraft } from "@/lib/validation";
 
 export type ActionResult = { error?: string };
 
 export async function saveExpenseAction(
   id: string | null,
-  formData: FormData,
+  draft: ExpenseDraft,
 ): Promise<ActionResult> {
-  const parsed = parseExpense(formData);
+  // Server actions are public endpoints, so the draft can hold anything.
+  const parsed = parseExpense({
+    person: String(draft?.person ?? ""),
+    category: String(draft?.category ?? ""),
+    amount: String(draft?.amount ?? ""),
+    description: String(draft?.description ?? ""),
+    date: String(draft?.date ?? ""),
+  });
   if (!parsed.ok) return { error: parsed.error };
 
   try {
